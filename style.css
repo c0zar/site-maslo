@@ -1,0 +1,390 @@
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #0f0f0f;
+    color: white;
+    line-height: 1.6;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 80px;
+    background: rgba(0, 0, 0, 0.8);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+
+nav a {
+    margin-right: 20px;
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #00ffcc;
+}
+
+.buy-header,
+.account-btn {
+    background: none;
+    border: none;
+    padding-right: 20px;
+    margin: 0;
+    color: white;
+    font-weight: normal;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.3s;
+    font-size: 1rem;
+}
+
+.buy-header:hover,
+.account-btn:hover {
+    color: #00ffcc;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    height: 100vh;
+    background: url("https://images.unsplash.com/photo-1492724441997-5dc865305da7") center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-top: 100px;
+    position: relative;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: 52px;
+    margin-bottom: 20px;
+}
+
+.hero-btn {
+    padding: 15px 40px;
+    background: #00ffcc;
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.hero-btn:hover {
+    transform: translateY(-5px);
+}
+
+/* =========================
+   PRODUCT SECTION (MINIMAL, LEFT-RIGHT)
+========================= */
+
+.product-section {
+    display: flex;
+    justify-content: flex-start;
+    /* ліво-правий layout */
+    align-items: center;
+    padding: 150px 8%;
+    gap: 80px;
+    flex-wrap: wrap;
+}
+
+.product-gallery img {
+    width: 420px;
+    max-width: 100%;
+    border-radius: 25px;
+    transition: transform 0.6s ease, box-shadow 0.6s ease;
+    animation: pulse 4s ease-in-out infinite;
+}
+
+/* Пульсуюча анімація */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.02);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Hover ефект */
+.product-gallery img:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 25px 50px rgba(0, 255, 204, 0.3);
+}
+
+.thumbnails,
+.features {
+    display: none;
+    /* прибрані зайві елементи */
+}
+
+.product-info {
+    max-width: 420px;
+}
+
+.product-info h2 {
+    font-size: 42px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.product-info p {
+    color: #aaaaaa;
+    margin-bottom: 35px;
+}
+
+.price {
+    font-size: 26px;
+    margin-bottom: 30px;
+}
+
+.buy-btn {
+    background: #ffffff;
+    color: #000000;
+    border: none;
+    padding: 14px 40px;
+    border-radius: 40px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.buy-btn:hover {
+    background: #e5e5e5;
+    transform: translateY(-4px);
+}
+
+/* =========================
+   EXTRA PRODUCT (LEFT-RIGHT)
+========================= */
+
+.extra-product {
+    padding: 140px 8%;
+    background: #0e0e0e;
+}
+
+.extra-container {
+    display: flex;
+    justify-content: flex-start;
+    /* ліво-правий layout */
+    align-items: center;
+    gap: 100px;
+    flex-wrap: wrap;
+}
+
+.extra-text {
+    max-width: 450px;
+}
+
+.extra-text h2 {
+    font-size: 38px;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.extra-text p {
+    color: #aaaaaa;
+    margin-bottom: 20px;
+}
+
+.extra-text ul {
+    list-style: none;
+    margin: 25px 0;
+}
+
+.extra-text ul li {
+    margin-bottom: 10px;
+    color: #dddddd;
+}
+
+.extra-text .buy-btn {
+    background: #ffffff;
+    color: #000000;
+}
+
+.extra-image img {
+    width: 420px;
+    max-width: 100%;
+    border-radius: 25px;
+}
+
+/* =========================
+   REVIEWS
+========================= */
+
+.reviews {
+    padding: 140px 8%;
+    background: #0e0e0e;
+    text-align: center;
+}
+
+.review-cards {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 60px;
+    flex-wrap: wrap;
+}
+
+.review {
+    background: #151515;
+    padding: 35px;
+    border-radius: 20px;
+    width: 260px;
+    transition: 0.3s ease;
+}
+
+.review:hover {
+    transform: translateY(-8px);
+}
+
+/* =========================
+   FAQ
+========================= */
+
+.faq {
+    padding: 140px 8%;
+}
+
+.faq-item {
+    margin-bottom: 40px;
+}
+
+.faq-item h3 {
+    margin-bottom: 10px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    text-align: left;
+    padding: 60px 8%;
+    background: #050505;
+    color: #777777;
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+}
+
+.modal-content {
+    background: #111111;
+    padding: 40px;
+    border-radius: 20px;
+    width: 350px;
+    animation: scaleIn 0.3s ease;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: #ffffff;
+}
+
+.modal-content button {
+    width: 100%;
+    padding: 12px;
+    background: #ffffff;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.close-btn {
+    float: right;
+    cursor: pointer;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.85);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    .product-section,
+    .extra-container {
+        flex-direction: column;
+        align-items: flex-start;
+        /* залишаємо ліве вирівнювання */
+        gap: 60px;
+    }
+
+    .review-cards {
+        flex-direction: column;
+        align-items: center;
+        /* відгуки можна по центру */
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .product-info h2 {
+        font-size: 32px;
+    }
+}
