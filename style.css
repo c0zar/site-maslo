@@ -296,67 +296,192 @@ nav a:hover {
    FOOTER
 ========================= */
 
+
 footer {
-    text-align: left;
+    background: #111;
+    color: #ccc;
     padding: 60px 8%;
-    background: #050505;
-    color: #777777;
+    font-family: 'Segoe UI', sans-serif;
 }
 
-/* =========================
-   MODAL
-========================= */
-
-.modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.85);
-    justify-content: center;
-    align-items: center;
-    z-index: 3000;
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 40px;
 }
 
-.modal-content {
-    background: #111111;
-    padding: 40px;
-    border-radius: 20px;
-    width: 350px;
-    animation: scaleIn 0.3s ease;
+.footer-col {
+    flex: 1 1 200px;
+    min-width: 180px;
 }
 
-.modal-content input {
-    width: 100%;
-    padding: 12px;
-    margin: 10px 0;
-    background: #1a1a1a;
-    border: 1px solid #333;
-    color: #ffffff;
-}
-
-.modal-content button {
-    width: 100%;
-    padding: 12px;
-    background: #ffffff;
-    border: none;
+.footer-col h3,
+.footer-col h4 {
+    color: #fff;
+    margin-bottom: 15px;
     font-weight: 600;
-    cursor: pointer;
 }
 
-.close-btn {
-    float: right;
-    cursor: pointer;
+.footer-col p, 
+.footer-col a, 
+.footer-col li {
+    color: #ccc;
+    font-size: 14px;
+    line-height: 1.6;
+    text-decoration: none;
 }
 
-@keyframes scaleIn {
-    from {
-        transform: scale(0.85);
-        opacity: 0;
+.footer-col a:hover {
+    color: #00d4ff;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+
+/* Соцмережі */
+.socials {
+    margin-top: 15px;
+}
+
+.socials a {
+    display: inline-block;
+    margin-right: 10px;
+}
+
+.socials img {
+    width: 24px;
+    height: 24px;
+    filter: brightness(0) invert(1); /* білі іконки */
+    transition: filter 0.3s;
+}
+
+.socials a:hover img {
+    filter: brightness(0) invert(0.5) sepia(1) saturate(5) hue-rotate(170deg);
+}
+
+/* Нижній рядок */
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid #333;
+    font-size: 13px;
+    color: #888;
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        gap: 30px;
     }
+}
+/* =========================
+   MODERN FOOTER
+========================= */
+footer {
+    background: #111;
+    color: #ccc;
+    font-family: 'Segoe UI', sans-serif;
+    padding: 40px 8%;
+}
 
-    to {
-        transform: scale(1);
-        opacity: 1;
+.footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 40px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 30px;
+    margin-bottom: 30px;
+}
+
+.footer-logo h3 {
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.footer-col h4 {
+    color: #fff;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.footer-col ul li a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: #00d4ff;
+}
+
+.footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+}
+
+.footer-legal a {
+    margin-left: 15px;
+    color: #888;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-legal a:hover {
+    color: #00d4ff;
+}
+
+.footer-socials a {
+    display: inline-block;
+    margin-left: 15px;
+}
+
+.footer-socials img {
+    width: 20px;
+    height: 20px;
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+    .footer-top {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .footer-links {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
     }
 }
 
@@ -387,4 +512,147 @@ footer {
     .product-info h2 {
         font-size: 32px;
     }
+}
+/* FAQ NEW */
+.faq-item {
+  margin-bottom: 12px;
+}
+
+.faq-question {
+  background: #111;
+  padding: 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.3s;
+}
+
+.faq-question:hover {
+  background: #1a1a1a;
+}
+
+.faq-icon {
+  transition: transform 0.35s ease;
+}
+
+.faq-answer {
+  height: 0;
+  overflow: hidden;
+  transition: height 0.35s ease;
+  background: #0d0d0d;
+  border-radius: 10px;
+  padding: 0 18px;
+}
+
+.faq-answer p {
+  padding: 15px 0;
+  color: #aaaaaa;
+}
+
+.faq-item.active .faq-icon {
+  transform: rotate(180deg);
+}
+/* =========================
+   LANGUAGE SWITCHER
+========================= */
+.lang-switcher {
+    position: relative;
+    display: inline-block;
+    margin-right: 20px;
+}
+
+#langToggle {
+    background: none;
+    border: 1px solid #333;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 0.9rem;
+}
+
+#langToggle:hover {
+    border-color: #00ffcc;
+    color: #00ffcc;
+}
+
+.lang-dropdown {
+    position: absolute;
+    top: 45px;
+    right: 0;
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 14px;
+    overflow: hidden;
+    display: none;
+    flex-direction: column;
+    min-width: 170px;
+    z-index: 999;
+    animation: langFade 0.25s ease;
+}
+
+.lang-dropdown div {
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: 0.25s;
+    font-size: 0.9rem;
+}
+
+.lang-dropdown div:hover {
+    background: #1a1a1a;
+    color: #00ffcc;
+}
+
+.lang-dropdown.show {
+    display: flex;
+}
+
+@keyframes langFade {
+    from {opacity: 0; transform: translateY(-10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* RTL для арабської */
+html[dir="rtl"] body {
+    direction: rtl;
+}
+
+html[dir="rtl"] header {
+    flex-direction: row-reverse;
+}
+
+html[dir="rtl"] nav a {
+    margin-right: 0;
+    margin-left: 20px;
+}
+.lang-dropdown {
+  display: none;
+  position: absolute;
+  top: 40px;
+  right: 0;
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-direction: column;
+  min-width: 140px;
+  z-index: 1000;
+}
+
+.lang-dropdown.show {
+  display: flex;
+}
+
+.lang-dropdown div {
+  padding: 10px 15px;
+  cursor: pointer;
+  color: #fff;
+  transition: 0.3s;
+}
+
+.lang-dropdown div:hover {
+  background: #1a1a1a;
 }

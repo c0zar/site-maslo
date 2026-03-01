@@ -1,141 +1,211 @@
 <!doctype html>
 <html lang="uk">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Minoxi Applicator</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <header>
-      <div class="logo">MinoxiPro</div>
-      <nav>
-        <a href="#product">Продукт</a>
-        <a href="#reviews">Відгуки</a>
-        <a href="#faq">FAQ</a>
-        <button class="account-btn" id="openModal">Кабінет</button>
-        <button class="buy-header">Купити</button>
-      </nav>
-    </header>
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Minoxi Applicator</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
 
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero-content">
-        <h1 class="hht">Ідеальне нанесення міноксидилу</h1>
-        <a href="#product" class="hero-btn">Замовити зараз</a>
-      </div>
-    </section>
+<body>
 
-    <!-- NEW PRODUCT DESCRIPTION SECTION -->
-    <section class="extra-product">
-      <div class="extra-container">
-        <div class="extra-text">
-          <h2>Ultra Skin Serum X</h2>
-          <p>
-            Інноваційний доглядовий серум нового покоління. Глибоко зволожує,
-            відновлює шкіру та надає природного сяйва вже після перших
-            застосувань.
-          </p>
-
-          <p>
-            Формула з активними компонентами допомагає зменшити сухість,
-            подразнення та підтримує здоровий баланс шкіри.
-          </p>
-
-          <ul>
-            <li>✔ Глибоке зволоження</li>
-            <li>✔ Швидке вбирання</li>
-            <li>✔ Підходить для всіх типів шкіри</li>
-            <li>✔ Без парабенів та ароматизаторів</li>
-          </ul>
-
-          <button class="buy-btn">Дізнатися більше</button>
-        </div>
-
-        <div class="extra-image">
-          <img
-            src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd"
-            alt="serum product"
-          />
-        </div>
-      </div>
-    </section>
-
-    <!-- PRODUCT SECTION -->
-    <section class="product-section" id="product">
-      <div class="product-container">
-        <div class="product-gallery">
-          <img
-            id="mainImage"
-            src="https://images.unsplash.com/photo-1585386959984-a41552231658"
-            alt="Minoxi Applicator Pro"
-          />
-        </div>
-
-        <div class="product-info">
-          <h2>Minoxi Applicator Pro</h2>
-
-          <div class="price">€6.90</div>
-
-          <p class="description">
-            Точне нанесення міноксидилу без втрат. Чисто. Просто. Ефективно.
-          </p>
-
-          <button class="buy-btn">Купити</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- REVIEWS -->
-    <section class="reviews" id="reviews">
-      <h2>Що кажуть клієнти</h2>
-
-      <div class="review-cards">
-        <div class="review">
-          ⭐⭐⭐⭐⭐
-          <p>Дуже зручно! Більше не проливаю міноксидил.</p>
-        </div>
-        <div class="review">
-          ⭐⭐⭐⭐⭐
-          <p>Виглядає стильно і реально працює.</p>
-        </div>
-        <div class="review">
-          ⭐⭐⭐⭐☆
-          <p>За таку ціну — топ продукт.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="faq" id="faq">
-      <h2>Часті питання</h2>
-
-      <div class="faq-item">
-        <h3>Чи підходить для будь-якого міноксидилу?</h3>
-        <p>Так, підходить для більшості стандартних флаконів.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Чи легко чиститься?</h3>
-        <p>Так, достатньо промити теплою водою.</p>
-      </div>
-    </section>
-
-    <footer>© 2026 MinoxiPro</footer>
-
-    <div class="modal" id="modal">
-      <div class="modal-content">
-        <span class="close-btn" id="closeModal">&times;</span>
-        <h2>Особистий кабінет</h2>
-
-        <form>
-          <input type="email" placeholder="Email" required />
-          <input type="password" placeholder="Пароль" required />
-          <button type="submit">Увійти</button>
-        </form>
+<header>
+  <div class="logo">MinoxiPro</div>
+  <nav>
+    <a href="#product" data-i18n="nav_product">Продукт</a>
+    <a href="#reviews" data-i18n="nav_reviews">Відгуки</a>
+    <a href="#faq" data-i18n="nav_faq">FAQ</a>
+    <button class="buy-header" data-i18n="buy">Купити</button>
+    <div class="lang-switcher">
+      <button id="langToggle">🌍</button>
+      <div class="lang-dropdown" id="langMenu">
+        <div data-lang="uk">Українська</div>
+        <div data-lang="ru">Русский</div>
+        <div data-lang="fr">Français</div>
+        <div data-lang="en">English</div>
+        <div data-lang="de">Deutsch</div>
+        <div data-lang="ar">العربية</div>
       </div>
     </div>
+  </nav>
+</header>
 
-    <script src="script.js"></script>
-  </body>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1 data-i18n="hero_title">Ідеальне нанесення міноксидилу</h1>
+    <a href="#product" class="hero-btn" data-i18n="order_now">Замовити зараз</a>
+  </div>
+</section>
+
+<!-- EXTRA PRODUCT -->
+<section class="extra-product">
+  <div class="extra-container">
+    <div class="extra-text">
+      <h2 data-i18n="extra_title">Ultra Skin Serum X</h2>
+      <p data-i18n="extra_desc">Інноваційний серум нового покоління.</p>
+      <ul>
+        <li data-i18n="extra_li1">✔ Глибоке зволоження</li>
+        <li data-i18n="extra_li2">✔ Швидке вбирання</li>
+        <li data-i18n="extra_li3">✔ Без ароматизаторів</li>
+      </ul>
+      <button class="buy-btn" data-i18n="extra_btn">Дізнатися більше</button>
+    </div>
+    <div class="extra-image">
+      <img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd" alt="Serum"/>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT -->
+<section class="product-section" id="product">
+  <div class="product-gallery">
+    <img src="https://images.unsplash.com/photo-1585386959984-a41552231658" alt="Minoxi Applicator"/>
+  </div>
+  <div class="product-info">
+    <h2 data-i18n="product_title">Minoxi Applicator Pro</h2>
+    <div class="price">€6.90</div>
+    <p data-i18n="product_desc">Точне нанесення міноксидилу без втрат. Чисто. Просто. Ефективно.</p>
+    <button class="buy-btn" data-i18n="buy">Купити</button>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <h2 data-i18n="reviews_title">Що кажуть клієнти</h2>
+  <div class="review-cards">
+    <div class="review">⭐⭐⭐⭐⭐<p data-i18n="review1">Дуже зручно! Більше не проливаю.</p></div>
+    <div class="review">⭐⭐⭐⭐⭐<p data-i18n="review2">Виглядає стильно і реально працює.</p></div>
+    <div class="review">⭐⭐⭐⭐☆<p data-i18n="review3">За таку ціну — топ продукт.</p></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <h2 data-i18n="faq_title">Часті питання</h2>
+
+  <div class="faq-item">
+    <div class="faq-question" data-i18n="faq_q1">
+      Чи підходить для будь-якого міноксидилу?<span class="faq-icon">⌄</span>
+    </div>
+    <div class="faq-answer" data-i18n="faq_a1">
+      Так, аплікатор сумісний з більшістю стандартних флаконів.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" data-i18n="faq_q2">
+      Чи легко його мити?<span class="faq-icon">⌄</span>
+    </div>
+    <div class="faq-answer" data-i18n="faq_a2">
+      Достатньо промити теплою водою після використання.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" data-i18n="faq_q3">
+      Чи можна використовувати для бороди?<span class="faq-icon">⌄</span>
+    </div>
+    <div class="faq-answer" data-i18n="faq_a3">
+      Ідеально підходить для точкового нанесення.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" data-i18n="faq_q4">
+      Чи не протікає?<span class="faq-icon">⌄</span>
+    </div>
+    <div class="faq-answer" data-i18n="faq_a4">
+      Герметична конструкція без втрат.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" data-i18n="faq_q5">
+      Скільки часу служить?<span class="faq-icon">⌄</span>
+    </div>
+    <div class="faq-answer" data-i18n="faq_a5">
+      Кілька місяців при щоденному використанні.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" data-i18n="faq_q6">
+      Чи зручно брати в подорож?<span class="faq-icon">⌄</span>
+    </div>
+    <div class="faq-answer" data-i18n="faq_a6">
+      Так, компактний розмір дозволяє носити з собою.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" data-i18n="faq_q7">
+      Яка доставка?<span class="faq-icon">⌄</span>
+    </div>
+    <div class="faq-answer" data-i18n="faq_a7">
+      5–8 днів по Європі з трек-номером.
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-logo">
+      <h3>MinoxiPro</h3>
+    </div>
+    
+    <div class="footer-links" >
+      <div class="footer-col">
+        <h4 data-i18n="nav_product">Продукт</h4>
+        <ul>
+          <li><a href="#product" data-i18n="nav_product">Продукт</a></li>
+          <li><a href="#reviews" data-i18n="nav_reviews">Відгуки</a></li>
+          <li><a href="#faq" data-i18n="nav_faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="nav_support">Підтримка</h4>
+        <ul>
+          <li><a href="mailto:support@minoxipro.com">Email</a></li>
+          <li><a href="https://t.me/minoxipro" target="_blank">Telegram</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="nav_company">Компанія</h4>
+        <ul>
+          <li><a href="#about" data-i18n="nav_about">Про нас</a></li>
+          <li><a href="#delivery" data-i18n="nav_delivery">Доставка</a></li>
+          <li><a href="#terms" data-i18n="nav_terms">Умови</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="nav_info">Інфо</h4>
+        <ul>
+          <li data-i18n="nav_info_p">Оплата карткою / PayPal</li>
+          <li data-i18n="nav_info_g">Гарантія 100%</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-legal">
+      <span>© 2026 MinoxiPro</span>
+      <a href="#terms">Terms of Service</a>
+      <a href="#privacy">Privacy Policy</a>
+    </div>
+    <div class="footer-socials">
+      <a href="#"><img src="icons/facebook.svg" alt="Facebook"></a>
+      <a href="#"><img src="icons/instagram.svg" alt="Instagram"></a>
+      <a href="#"><img src="icons/telegram.svg" alt="Telegram"></a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
 </html>
